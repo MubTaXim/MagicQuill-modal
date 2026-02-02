@@ -1,6 +1,43 @@
+# Python
 **/__pycache__/
-__pycache__
-**/.DS_Store
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Modal
+.modal/
+.modal_config
+*.modal.json
+
+# Model Checkpoints & Large Files
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# OS
 .DS_Store
-__MacOSX
+Thumbs.db
+
+# Project
 output/
+tmp/

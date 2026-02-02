@@ -152,31 +152,40 @@ def generate_image_handler(x, ckpt_name, negative_prompt, fine_edge, grow_size, 
     ms_data = x['from_frontend']
     positive_prompt = x['from_backend']['prompt']
     stroke_as_edge = "enable"
-    res = generate(
-        ckpt_name,
-        ms_data['total_mask'],
-        ms_data['original_image'],
-        ms_data['add_color_image'],
-        ms_data['add_edge_image'],
-        ms_data['remove_edge_image'],
-        positive_prompt,
-        negative_prompt,
-        grow_size,
-        stroke_as_edge,
-        fine_edge,
-        edge_strength,
-        color_strength,
-        inpaint_strength,
-        seed,
-        steps,
-        cfg,
-        sampler_name,
-        scheduler
-    )
-    x["from_backend"]["generated_image"] = res
-    global AUTO_SAVE
-    if AUTO_SAVE:
-        auto_save_generated_image(res)
+    
+    try:
+        res = generate(
+            ckpt_name,
+            ms_data['total_mask'],
+            ms_data['original_image'],
+            ms_data['add_color_image'],
+            ms_data['add_edge_image'],
+            ms_data['remove_edge_image'],
+            positive_prompt,
+            negative_prompt,
+            grow_size,
+            stroke_as_edge,
+            fine_edge,
+            edge_strength,
+            color_strength,
+            inpaint_strength,
+            seed,
+            steps,
+            cfg,
+            sampler_name,
+            scheduler
+        )
+        x["from_backend"]["generated_image"] = res
+        global AUTO_SAVE
+        if AUTO_SAVE:
+            auto_save_generated_image(res)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"Error during generation: {e}")
+        # Return original info but maybe with an error flag if possible, or just fail gracefully
+        # For now, just logging is enough to see it in Modal logs
+    
     return x
 
 def auto_save_generated_image(res):
