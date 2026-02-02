@@ -155,6 +155,17 @@ You can build a docker container with MagicQuill as follows:
    docker compose up -d
    ```
 
+## Modal Deployment
+
+You can deploy MagicQuill on Modal's serverless GPU infrastructure.
+
+Detailed instructions are available in [MODAL_DEPLOY.md](MODAL_DEPLOY.md).
+
+Quick command to deploy:
+```bash
+modal deploy modal_app.py
+```
+
 ## Tutorial
 
 Please read before you try!
